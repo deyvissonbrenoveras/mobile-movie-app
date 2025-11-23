@@ -1,10 +1,10 @@
+import MovieCard from "@/components/MovieCard";
 import SearchBar from "@/components/SearchBar";
 import { icons } from "@/constants/icons";
 import { images } from "@/constants/images";
 import { fetchMovies } from "@/services/api";
 import useFetch from "@/services/useFetch";
 import { useRouter } from "expo-router";
-import { useEffect } from "react";
 import { ActivityIndicator, FlatList, Image, ScrollView, Text, View } from "react-native";
 
 export default function Index() {
@@ -16,11 +16,6 @@ export default function Index() {
    } = useFetch(() => fetchMovies({
     query: ''
   }));
-
-  useEffect((
-  ) =>{
-    console.log(movies)
-  }, [movies])
 
   return (
     <View className="flex-1 bg-primary">
@@ -45,7 +40,9 @@ export default function Index() {
                 <FlatList 
                   data={movies}
                   renderItem={({item}) => (
-                    <Text className="text-white text-sm">{item.title}</Text>
+                    <MovieCard 
+                      {...item}
+                    />
                   )}
                   keyExtractor={(item) => item.id.toString()}
                   numColumns={3}
