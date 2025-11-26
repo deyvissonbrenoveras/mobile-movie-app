@@ -15,8 +15,6 @@ export const updateSearchCount = async (query: string, movie: Movie) => {
             Query.equal('searchTerm', [query]),
         ])
 
-        console.log(result)
-
         if(result.documents.length > 0) {
             const existingMovie = result.documents[0];
             await database.updateDocument(DATABASE_ID, TABLE_NAME, existingMovie.$id, {
@@ -35,5 +33,19 @@ export const updateSearchCount = async (query: string, movie: Movie) => {
     } catch (error) {
         console.error(error);
         throw error;
+    }
+}
+
+export const getTrendingMovies = async (): Promise<TrendingMovie[] | undefined> => {
+    try {
+        const result = await database.listDocuments(DATABASE_ID, TABLE_NAME, [
+            Query.limit(5),
+            Query.orderDesc('count'),
+        ])
+
+        return result.documents as unknown  as TrendingMovie[];
+    } catch (error) {
+        console.error(error);
+        return undefined
     }
 }
